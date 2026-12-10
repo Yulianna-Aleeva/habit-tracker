@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
 
@@ -8,6 +9,10 @@ from habits.serializers import HabitSerializer
 
 
 # === СПИСОК СВОИХ ПРИВЫЧЕК И СОЗДАНИЕ НОВОЙ ===
+@extend_schema_view(
+    get=extend_schema(tags=['Привычки'], summary='Список привычек текущего пользователя (пагинация по 5)'),
+    post=extend_schema(tags=['Привычки'], summary='Создать новую полезную или приятную привычку'),
+)
 class HabitListCreateAPIView(generics.ListCreateAPIView):
     """GET — список привычек текущего пользователя с пагинацией; POST — создание новой привычки."""
 
@@ -23,6 +28,7 @@ class HabitListCreateAPIView(generics.ListCreateAPIView):
 
 
 # === СПИСОК ПУБЛИЧНЫХ ПРИВЫЧЕК (ТОЛЬКО ЧТЕНИЕ) ===
+@extend_schema(tags=['Привычки'], summary='Список публичных привычек (только чтение)')
 class HabitPublicListAPIView(generics.ListAPIView):
     """GET — список публичных привычек (is_public=True) без возможности редактирования и удаления."""
 
@@ -35,6 +41,12 @@ class HabitPublicListAPIView(generics.ListAPIView):
 
 
 # === ПРОСМОТР, РЕДАКТИРОВАНИЕ И УДАЛЕНИЕ СВОЕЙ ПРИВЫЧКИ ===
+@extend_schema_view(
+    get=extend_schema(tags=['Привычки'], summary='Детальная информация о привычке'),
+    put=extend_schema(tags=['Привычки'], summary='Полностью обновить свою привычку'),
+    patch=extend_schema(tags=['Привычки'], summary='Частично обновить свою привычку'),
+    delete=extend_schema(tags=['Привычки'], summary='Удалить свою привычку'),
+)
 class HabitRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
     """CRUD-операции с конкретной привычкой (доступны только её владельцу)."""
 

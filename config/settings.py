@@ -22,6 +22,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'rest_framework_simplejwt',
+    'drf_spectacular',
+    'corsheaders',
     'users',
     'habits',
 ]
@@ -30,6 +32,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -90,6 +93,7 @@ AUTH_USER_MODEL = 'users.User'
 
 # === НАСТРОЙКИ DRF ===
 REST_FRAMEWORK = {
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ),
@@ -105,3 +109,19 @@ SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
 }
+
+# === НАСТРОЙКИ ДОКУМЕНТАЦИИ OPENAPI (DRF-SPECTACULAR) ===
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'КВАНТА ВОЛИ — API трекера полезных привычек',
+    'DESCRIPTION': 'REST API бэкенд SPA-приложения для трекинга полезных и приятных привычек.',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+}
+
+# === НАСТРОЙКИ CORS ===
+CORS_ALLOWED_ORIGINS = [
+    os.getenv('CORS_ALLOWED_ORIGIN', 'http://localhost:8000'),
+]
+CSRF_TRUSTED_ORIGINS = [
+    os.getenv('CORS_ALLOWED_ORIGIN', 'http://localhost:8000'),
+]
