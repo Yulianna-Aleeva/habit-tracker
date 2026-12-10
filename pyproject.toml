@@ -40,3 +40,8 @@ warn_return_any = true
 warn_unused_configs = true
 ignore_missing_imports = true
 exclude = ["venv"]
+[dependency-groups]
+dev = [
+    "coverage (>=7.6,<8.0)",
+    "flake8 (>=7.1,<8.0)"
+]
