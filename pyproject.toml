@@ -3,9 +3,9 @@ name = "habit-tracker"
 version = "0.1.0"
 description = "«КВАНТА ВОЛИ» — трекер полезных привычек. Режим «ClearHabit» — по книге Джеймса Клира."
 authors = [
-    {name = "Yulianna-Aleeva",email = "89673838388@mail.ru"}
+    { name = "Yulianna-Aleeva", email = "89673838388@mail.ru" }
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.10,<4.0"
 dependencies = [
     "django (>=5.0,<6.0)",
     "djangorestframework (>=3.18.3,<4.0.0)",
@@ -13,13 +13,25 @@ dependencies = [
     "python-dotenv (>=1.2.4,<2.0.0)",
     "django-cors-headers (>=4.4,<5.0)",
     "djangorestframework-simplejwt (>=5.3,<6.0)",
-    "drf-spectacular (>=0.27,<0.28)"
+    "drf-spectacular (>=0.27,<0.28)",
+    "celery (==5.4.0)",
+    "kombu (==5.4.2)",
+    "redis (==5.2.1)",
+    "django-celery-beat (>=2.7,<3.0)",
+    "requests (>=2.32,<3.0)",
+    "packaging (>=26.4,<27.0)"
 ]
 
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "coverage (>=7.6,<8.0)",
+    "flake8 (>=7.1,<8.0)"
+]
 
 
 [tool.black]
@@ -42,8 +54,3 @@ warn_return_any = true
 warn_unused_configs = true
 ignore_missing_imports = true
 exclude = ["venv"]
-[dependency-groups]
-dev = [
-    "coverage (>=7.6,<8.0)",
-    "flake8 (>=7.1,<8.0)"
-]

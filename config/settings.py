@@ -3,6 +3,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from dotenv import load_dotenv
+from celery.schedules import crontab
 
 load_dotenv()
 
@@ -125,3 +126,20 @@ CORS_ALLOWED_ORIGINS = [
 CSRF_TRUSTED_ORIGINS = [
     os.getenv('CORS_ALLOWED_ORIGIN', 'http://localhost:8000'),
 ]
+
+# === НАСТРОЙКИ CELERY И REDIS ===
+CELERY_BROKER_URL = os.getenv('REDIS_LOCATION', 'redis://127.0.0.1:6379/1')
+CELERY_RESULT_BACKEND = os.getenv('REDIS_LOCATION', 'redis://127.0.0.1:6379/1')
+CELERY_TIMEZONE = TIME_ZONE
+
+CELERY_BEAT_SCHEDULE = {
+    'send-habit-reminders': {
+        'task': 'habits.tasks.send_habit_reminders',
+        'schedule': crontab(minute='*'),
+    },
+}
+
+# === НАСТРОЙКИ TELEGRAM И MAX ===
+TELEGRAM_BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN', '')
+# Временная настройка для локальной проверки MAX (закомментировать перед финальным PR)
+MAX_BOT_TOKEN = os.getenv('MAX_BOT_TOKEN', '')
