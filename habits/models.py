@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.db import models
 
+
 # === МОДЕЛЬ ПРИВЫЧКИ ===
 class Habit(models.Model):
     """Модель полезной или приятной привычки по методике «Атомные привычки»."""
@@ -45,4 +46,3 @@ class Habit(models.Model):
 
     def __str__(self):
         return f'Я буду {self.action} в {self.time} в {self.place}'
-

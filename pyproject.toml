@@ -30,14 +30,15 @@ build-backend = "poetry.core.masonry.api"
 [dependency-groups]
 dev = [
     "coverage (>=7.6,<8.0)",
-    "flake8 (>=7.1,<8.0)"
+    "flake8 (>=7.1,<8.0)",
+    "isort (>=9.0.2,<10.0.0)"
 ]
 
 
 [tool.black]
 target-version = ["py310"]
 line-length = 119
-exclude = ".git/|.venv"
+exclude = ".git/|.venv|migrations"
 
 [tool.isort]
 profile = "black"
@@ -46,11 +47,11 @@ combine_as_imports = true
 
 [tool.flake8]
 max-line-length = 119
-exclude = [".git", ".venv", "__pycache__", "venv", "env", ".mypy_cache", ".pytest_cache"]
+exclude = [".git", ".venv", "__pycache__", "venv", "env", ".mypy_cache", ".pytest_cache", "migrations"]
 
 [tool.mypy]
 python_version = "3.10"
 warn_return_any = true
 warn_unused_configs = true
 ignore_missing_imports = true
-exclude = ["venv"]
+exclude = ["venv", "migrations"]

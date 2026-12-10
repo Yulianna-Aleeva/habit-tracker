@@ -4,6 +4,7 @@ from rest_framework.test import APITestCase
 
 from users.models import User
 
+
 # === ТЕСТЫ РЕГИСТРАЦИИ, АВТОРИЗАЦИИ И ПРОФИЛЯ ПОЛЬЗОВАТЕЛЯ ===
 class UsersAPITestCase(APITestCase):
     """Тестирование регистрации, получения JWT-токенов и обновления профиля (tg_chat_id)."""

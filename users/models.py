@@ -2,6 +2,7 @@ from django.contrib.auth.base_user import BaseUserManager
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
+
 # === МЕНЕДЖЕР ПОЛЬЗОВАТЕЛЕЙ (АВТОРИЗАЦИЯ ПО EMAIL) ===
 class UserManager(BaseUserManager):
     """Менеджер создания обычных пользователей и суперпользователей по email."""
@@ -33,6 +34,7 @@ class UserManager(BaseUserManager):
 
         return self._create_user(email, password, **extra_fields)
 
+
 # === МОДЕЛЬ ПОЛЬЗОВАТЕЛЯ ===
 class User(AbstractUser):
     """Модель пользователя трекера привычек с входом по email и привязкой Telegram."""
@@ -44,13 +46,6 @@ class User(AbstractUser):
         blank=True,
         null=True,
         verbose_name='Telegram Chat ID',
-    )
-    # Временное поле для локальной проверки уведомлений через MAX (закомментировать перед финальным PR)
-    max_chat_id = models.CharField(
-        max_length=50,
-        blank=True,
-        null=True,
-        verbose_name='MAX Chat ID',
     )
 
     USERNAME_FIELD = 'email'

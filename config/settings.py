@@ -2,8 +2,8 @@ import os
 from datetime import timedelta
 from pathlib import Path
 
-from dotenv import load_dotenv
 from celery.schedules import crontab
+from dotenv import load_dotenv
 
 load_dotenv()
 
@@ -141,5 +141,3 @@ CELERY_BEAT_SCHEDULE = {
 
 # === НАСТРОЙКИ TELEGRAM И MAX ===
 TELEGRAM_BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN', '')
-# Временная настройка для локальной проверки MAX (закомментировать перед финальным PR)
-MAX_BOT_TOKEN = os.getenv('MAX_BOT_TOKEN', '')
