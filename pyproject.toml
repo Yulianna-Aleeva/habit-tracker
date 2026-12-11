@@ -5,7 +5,7 @@ description = "«КВАНТА ВОЛИ» — трекер полезных пр�
 authors = [
     {name = "Yulianna-Aleeva",email = "89673838388@mail.ru"}
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.10,<4.0"
 dependencies = [
     "django (>=5.0,<6.0)",
     "djangorestframework (>=3.18.3,<4.0.0)",
@@ -40,3 +40,8 @@ warn_return_any = true
 warn_unused_configs = true
 ignore_missing_imports = true
 exclude = ["venv"]
+[dependency-groups]
+dev = [
+    "coverage (>=7.6,<8.0)",
+    "flake8 (>=7.1,<8.0)"
+]
