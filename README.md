@@ -15,6 +15,22 @@
   прав доступа (`IsOwner`)
 * **Фоновые задачи и интеграции:** Celery, Redis, `django-celery-beat`, Telegram Bot API (`requests`)
 * **Документация и качество кода:** OpenAPI / Swagger / ReDoc (`drf-spectacular`), `coverage`, `flake8`, `isort`
+* **Контейнеризация и CI/CD:** Docker, Docker Compose, Nginx, GitHub Actions
+
+## Запуск через Docker
+
+1. Клонируйте репозиторий: `git clone https://github.com/Yulianna-Aleeva/habit-tracker.git`
+2. Создайте файл `.env` в корне проекта по шаблону [.env.template](.env.template).
+3. Соберите образы и запустите все сервисы в фоновом режиме:
+   ```sh
+   docker compose up -d --build
+   ```
+4. При необходимости создайте суперпользователя:
+   ```sh
+   docker compose exec web python manage.py createsuperuser
+   ```
+5. Проект будет доступен по адресу `http://127.0.0.1` (Swagger UI — `http://127.0.0.1:8000/api/docs/`).
+6. Для остановки контейнеров выполните `docker compose down`.
 
 ## Установка и запуск
 
@@ -43,7 +59,8 @@
 Шаблон переменных находится в файле [.env.template](.env.template):
 
 * `SECRET_KEY`, `DEBUG` — секретный ключ и режим отладки Django.
-* `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` — параметры подключения к PostgreSQL.
+* `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT` — параметры подключения к
+  PostgreSQL.
 * `REDIS_LOCATION` — адрес брокера сообщений и бэкенда результатов Redis (по умолчанию `redis://127.0.0.1:6379/1`).
 * `CORS_ALLOWED_ORIGIN` — разрешённый домен фронтенда для CORS (по умолчанию `http://localhost:8000`).
 * `TELEGRAM_BOT_TOKEN` — токен бота Telegram для отправки напоминаний.
@@ -91,13 +108,25 @@
 Запуск тестов с замером покрытия (`coverage`):
 
 ```sh
-coverage run --source='.' --omit='*/migrations/*,manage.py,config/*' manage.py test`
+coverage run --source='.' --omit='*/migrations/*,manage.py,config/*' manage.py test
 coverage report -m
 ```
 
 Проверка стиля кода (PEP 8):
 
 `flake8`
+
+## Деплой на сервер и CI/CD
+
+Проект развёрнут на облачном сервере Ubuntu через Docker Compose и Nginx с автоматическим пайплайном GitHub Actions.
+
+- **Сервер:** http://153.51.190.203/api/docs/
+- **Архитектура:**
+  - Nginx принимает трафик на порту 80, отдаёт статику и медиа, остальные запросы проксирует в контейнер Django.
+  - Файрвол ufw открывает только порты 22, 80 и 443; контейнеры перезапускаются автоматически.
+- **Автоматизация CI/CD:**
+  - При каждом `push` и `pull_request` поднимаются сервисы PostgreSQL и Redis, выполняется проверка стиля кода (`flake8`), запускаются тесты и проверяется сборка Docker-образа.
+  - После успешного прохождения проверок пайплайн подключается к серверу по SSH и перезапускает контейнеры.
 
 ## Лицензия
 
